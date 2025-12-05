@@ -1,0 +1,935 @@
+{
+    "projects": [
+        {
+            "id": "github_azure_ai_agent_hackathon_2025_riskwise",
+            "name": "RiskWise: Procurement Risk Analysis System",
+            "project_type": "agent",
+            "summary": "RiskWise is a multi-agent Azure AI application that helps expeditors analyze procurement risks across global supply chains. It combines schedule data, political news, tariffs, and logistics signals into explainable, visual risk reports backed by SQL data and Bing-grounded LLM reasoning.",
+          
+            "context": {
+              "experience_level": "advanced",
+              "complexity": "hard",
+              "tags": [
+                "azure",
+                "azure-ai-agent-service",
+                "azure-openai",
+                "semantic-kernel",
+                "multi-agent",
+                "risk-analysis",
+                "supply-chain",
+                "bing-search",
+                "fastapi",
+                "streamlit",
+                "nextjs",
+                "tailwind",
+                "sql",
+                "word-report",
+                "visualization"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                "React",
+                "Next.js",
+                "Tailwind CSS",
+                "React Simple Maps"
+              ],
+              "backend": [
+                "Python",
+                "FastAPI",
+                "Streamlit",
+                "Semantic Kernel"
+              ],
+              "data": [
+                "Azure SQL Database",
+                "SQL Server",
+                "Azure Blob Storage"
+              ],
+              "infra": [
+                "Azure AI Agent Service",
+                "Azure OpenAI Service",
+                "Azure AI Foundry Playground",
+                "Bing Search API"
+              ],
+              "ai": [
+                "Azure OpenAI GPT models",
+                "Azure AI Agent Service multi-agent orchestration",
+                "Semantic Kernel plugins"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Multi-agent risk analysis workflow (assistant, scheduler, political risk, reporting agents)",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Schedule risk analysis from equipment and timeline data",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Political risk analysis grounded with Bing Search and citations",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Automated Word report generation and storage in Azure Blob",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Interactive risk visualization dashboard (maps, heatmaps, charts)",
+                "difficulty": "medium",
+                "must_have": false
+              },
+              {
+                "name": "Developer Streamlit console with diagnostics and thinking-log explorer",
+                "difficulty": "medium",
+                "must_have": false
+              }
+            ],
+          
+            "lessons": [
+              "Agentic decomposition (assistant, scheduler, political, reporting) works better than a single model when combining heterogeneous risk signals.",
+              "Grounding LLMs on both SQL schedule data and real-time Bing Search is critical for trustworthy, up-to-date supply chain risk assessments.",
+              "Semantic Kernel plugins for schedule, risk, logging, reporting, and citations help keep the codebase modular and easier to extend.",
+              "Transparent thinking logs and explainable visualizations increase stakeholder trust in AI-assisted procurement decisions.",
+              "A dedicated developer view built with Streamlit makes it much easier to debug multi-agent flows, environment issues, and timeouts during rapid hackathon iteration."
+            ],
+          
+            "links": {
+              "github": "https://github.com/oh-qi-qi/azure-ai-agent-hackathon-2025",
+              "demo": "",
+              "docs": "https://github.com/oh-qi-qi/azure-ai-agent-hackathon-2025#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          }
+          ,
+        {
+            "id": "github_konveyor_onboarding_agent",
+            "name": "Konveyor",
+            "project_type": "dev_tool",
+            "summary": "Konveyor is an AI-powered knowledge transfer agent for software engineer onboarding. It answers questions about docs and code, detects knowledge gaps, and guides new hires through structured learning inside Slack using RAG and Semantic Kernel agents.",
+          
+            "context": {
+              "experience_level": "advanced",
+              "complexity": "hard",
+              "tags": [
+                "onboarding",
+                "developer-productivity",
+                "semantic-kernel",
+                "azure-openai",
+                "azure-cognitive-search",
+                "slack-bot",
+                "rag",
+                "knowledge-transfer",
+                "python",
+                "azure-ai-hackathon"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                "Slack Bot Framework"
+              ],
+              "backend": [
+                "Python",
+                "Django/management commands",
+                "Microsoft Semantic Kernel"
+              ],
+              "data": [
+                "Azure Cognitive Search",
+                "file-based document storage"
+              ],
+              "infra": [
+                "Azure OpenAI",
+                "Azure Key Vault",
+                "Azure App Service",
+                "Docker",
+                "Terraform",
+                "GitHub Actions"
+              ],
+              "ai": [
+                "Azure OpenAI GPT models",
+                "Semantic Kernel skills/agents"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Documentation Navigator (RAG over onboarding docs)",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Code Understanding and Architectural Explanations",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Knowledge Gap Analyzer and Learning Path Suggestions",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Slack Chatbot Integration with threads and commands",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Agent-based architecture with Semantic Kernel skills",
+                "difficulty": "medium",
+                "must_have": false
+              },
+              {
+                "name": "Full CI/CD pipeline with tests, image builds, and infra checks",
+                "difficulty": "medium",
+                "must_have": false
+              }
+            ],
+          
+            "lessons": [
+              "Targeting a narrow but painful use case (engineer onboarding) makes an AI agent far more compelling than a generic chat assistant.",
+              "Using Azure Cognitive Search as the retrieval backbone significantly improves RAG quality compared to naive file search.",
+              "Structuring the project into apps (documents, search, rag, bot), core utilities, and skills keeps multi-agent systems maintainable.",
+              "Meeting engineers where they already work (Slack) increases adoption and makes the agent feel like part of the existing workflow.",
+              "End-to-end CI/CD, including linting, tests, Docker image builds, and Terraform validation, is achievable even in hackathon projects and pays off quickly when iterating."
+            ],
+          
+            "links": {
+              "github": "https://github.com/sdamache/konveyor-onboarding-agent",
+              "demo": "",
+              "docs": "https://github.com/sdamache/konveyor-onboarding-agent#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          },
+          {
+            "id": "github_ai_agents_hack_tariffed",
+            "name": "TARIFFED!",
+            "project_type": "agent",
+            "summary": "TARIFFED! is an Azure AI Agent Service application that uses multiple GPT-4o-based agents and a custom SQL database of the U.S. Harmonized Tariff Schedule to answer natural-language questions about tariffs, trade policy, and substitute goods.",
+          
+            "context": {
+              "experience_level": "advanced",
+              "complexity": "hard",
+              "tags": [
+                "azure",
+                "azure-ai-agent-service",
+                "bing-search",
+                "multi-agent",
+                "trade",
+                "tariffs",
+                "hts",
+                "sql-server",
+                "blazor",
+                ".net-aspire",
+                "data-visualization",
+                "hackathon"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                "Blazor",
+                ".NET Aspire"
+              ],
+              "backend": [
+                "C#",
+                ".NET 9",
+                "ASP.NET Core"
+              ],
+              "data": [
+                "SQL Server 2022",
+                "Custom HTS tariff database"
+              ],
+              "infra": [
+                "Azure AI Agent Service",
+                "Grounding with Bing Search",
+                "Docker",
+                "Azure CLI",
+                "Visual Studio"
+              ],
+              "ai": [
+                "Azure OpenAI (gpt-4o)",
+                "Azure AI Agent Service tools/functions"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Multi-agent question answering over U.S. Harmonized Tariff Schedule data",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Custom SQL database modeling HTS codes, countries, and duty rates",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Grounded reasoning with Bing Search for trade news and substitute goods",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Blazor web UI for querying tariffs, visualizing results, and running scenarios",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Key statistics visualizations and animations for search results",
+                "difficulty": "medium",
+                "must_have": false
+              },
+              {
+                "name": "AppHost bootstrapping and seeding of the HTS SQL database via migrations",
+                "difficulty": "medium",
+                "must_have": false
+              }
+            ],
+          
+            "lessons": [
+              "Agentic workflows are well suited to complex policy domains like tariffs, where different tools and data sources must be coordinated.",
+              "Pre-building a domain-specific SQL schema for the Harmonized Tariff Schedule makes LLM reasoning more reliable than scraping unstructured text.",
+              "Integrating Bing-grounded search with structured tariff data helps bridge between static law text and fast-moving trade news.",
+              "Using .NET Aspire and Blazor provides a cohesive way to host agents, APIs, and an interactive web UI in a single .NET solution.",
+              "Long-running database seeding steps need clear logging and operational guidance, even in hackathon projects, to avoid confusing contributors."
+            ],
+          
+            "links": {
+              "github": "https://github.com/tagr/ai-agents-hack",
+              "demo": "https://www.youtube.com/watch?v=90tKlVZpmsQ",
+              "docs": "https://github.com/tagr/ai-agents-hack#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          },
+          {
+            "id": "github_learnify_hackathon_winner",
+            "name": "Learnify - Online Learning Platform",
+            "project_type": "other",
+            "summary": "Learnify is a full-stack online learning platform where instructors can create and sell courses and students can browse, purchase, and complete courses with videos and quizzes. It won first place at the first UNINP Hackathon 2024.",
+          
+            "context": {
+              "experience_level": "intermediate",
+              "complexity": "medium",
+              "tags": [
+                "online-learning",
+                "saas",
+                "fullstack",
+                "nextjs",
+                "react",
+                "tailwind",
+                "nodejs",
+                "express",
+                "mongodb",
+                "mongoose",
+                "hackathon"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                "React",
+                "Next.js 14",
+                "TypeScript",
+                "Tailwind CSS"
+              ],
+              "backend": [
+                "Node.js",
+                "Express.js"
+              ],
+              "data": [
+                "MongoDB",
+                "Mongoose"
+              ],
+              "infra": [
+                "Vercel (deployment)",
+                "Node.js runtime"
+              ],
+              "ai": []
+            },
+          
+            "features": [
+              {
+                "name": "Parallax marketing landing page",
+                "difficulty": "easy",
+                "must_have": false
+              },
+              {
+                "name": "User registration and login for instructors and students",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Instructor dashboard for creating and managing courses (sections, lessons, videos)",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Course browsing with descriptions, video access, and filtering",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Shopping cart and checkout flow for buying courses",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Student course library showing purchased courses",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Post-course quizzes to test understanding",
+                "difficulty": "medium",
+                "must_have": false
+              }
+            ],
+          
+            "lessons": [
+              "A focused vertical (online courses) makes classic CRUD features like auth, dashboards, and carts feel like a cohesive product instead of a generic template.",
+              "Using Next.js 14 with TypeScript and Tailwind enables fast iteration on a modern, responsive UI suitable for hackathons.",
+              "Separating instructor and student flows early (dashboards vs. consumption views) clarifies requirements and keeps routing/permissions manageable.",
+              "MongoDB + Mongoose is a comfortable fit for document-shaped course data, including nested sections and lessons.",
+              "Even in a short hackathon, adding polish like parallax landing pages and post-course quizzes can help a project stand out to judges."
+            ],
+          
+            "links": {
+              "github": "https://github.com/aminnicevic04/Hackathon-winner-project",
+              "demo": "https://hakaton-app-24.vercel.app/",
+              "docs": "https://github.com/aminnicevic04/Hackathon-winner-project#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          },
+          {
+            "id": "github_voiceassistant_2024_seattle",
+            "name": "VoiceAssistant (Seattle AI Hackathon May 2024)",
+            "project_type": "llm_app",
+            "summary": "VoiceAssistant is a hackathon-built voice-driven AI assistant that interprets speech, processes user commands/questions, and responds via speech/text — enabling a natural-language, voice-first interface for interacting with AI during the Seattle AI Hackathon.",
+          
+            "context": {
+              "experience_level": "intermediate",
+              "complexity": "medium",
+              "tags": [
+                "voice-assistant",
+                "speech-to-text",
+                "text-to-speech",
+                "hackathon-2024",
+                "seattle-ai-hackathon",
+                "python",
+                "llm",
+                "speech-interface"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [],
+              "backend": [
+                "Python",
+                "speech-recognition libraries",
+                "TTS / STT components"
+              ],
+              "data": [],
+              "infra": [],
+              "ai": [
+                "LLM (for NLU / generation)",
+                "Speech-to-text (ASR)",
+                "Text-to-speech (TTS)"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Speech-to-text (ASR) to capture user voice commands",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "NLU + LLM-based understanding & response generation",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Text-to-speech (TTS) reply to user — voice output",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Voice-activated wake word / voice interface loop",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Basic command handling / question answering via voice",
+                "difficulty": "medium",
+                "must_have": true
+              }
+            ],
+          
+            "lessons": [
+              "Voice-first interface lowers user friction compared to typing, especially for quick queries or mobile/hand-free use.",
+              "Even hackathon-scale voice assistants can be built by combining ASR + LLM + TTS — works well for prototyping voice agents.",
+              "Managing latency (ASR → inference → TTS) is critical to keep interaction smooth and avoid user frustration.",
+              "Fallback to text-based UI helps when speech recognition fails due to noise or accent variation.",
+              "Clear separation between audio pipeline (ASR/TTS) and LLM logic helps keep code modular and easier to debug."
+            ],
+          
+            "links": {
+              "github": "https://github.com/datduyng/hackathon-2024-05-voiceassistant",
+              "demo": "",
+              "docs": ""
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          },
+          {
+            "id": "github_brainydaps_barbara",
+            "name": "Barbara",
+            "project_type": "agent",
+            "summary": "Barbara is a multi-agent .NET MAUI app that supports your mental health by combining wearable health metrics, a year of journal entries, and psychological literature into single-turn, agent-powered conversations. Three specialized agents act as an analyst, journal historian, and psychologist to provide data-driven insights and empathetic guidance.",
+          
+            "context": {
+              "experience_level": "advanced",
+              "complexity": "hard",
+              "tags": [
+                "mental-health",
+                "multi-agent",
+                "azure-ai-agent-service",
+                "dotnet-maui",
+                "mvvm",
+                "wearables",
+                "journaling",
+                "rag",
+                "data-analysis",
+                "hackathon"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                ".NET MAUI",
+                "XAML",
+                "Shell + TabBar"
+              ],
+              "backend": [
+                "C#",
+                ".NET",
+                "MVVM pattern"
+              ],
+              "data": [
+                "Local CSV health metrics (e.g. Xiaomi band)",
+                "Journal PDF export (iPhone Journal)",
+                "Vectorized journal entries",
+                "Vectorized psychological text corpus"
+              ],
+              "infra": [
+                "Azure AI Agent Service",
+                "Azure AI Foundry connection string"
+              ],
+              "ai": [
+                "Azure AI Agents (AnalystAgent, JournalHistorianAgent, PsychologistAgent)",
+                "Semantic search over journal entries",
+                "Embedding-based retrieval over psychology corpus"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Multi-agent mental health assistant with three tabs (Analyst, JournalHistorian, Psychologist)",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "AnalystAgent for data-driven insights on sleep, steps, mood and environment metrics",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "JournalHistorianAgent with hybrid keyword + semantic search over one year of journal entries",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "PsychologistAgent grounded in psychological literature to provide empathetic, evidence-based advice",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Single-turn chat UI using MVVM, tabbed navigation, and color-coded message bubbles",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Cross-platform deployment via .NET MAUI (Android, iOS, Mac, Windows)",
+                "difficulty": "medium",
+                "must_have": false
+              }
+            ],
+          
+            "lessons": [
+              "Separating concerns into distinct agents (analyst, historian, psychologist) makes complex mental health reasoning easier to orchestrate and explain.",
+              "Combining structured health metrics with unstructured journal text provides richer, more personalized insights than using either data source alone.",
+              "Vectorizing a full year of journal entries enables powerful temporal queries like trend detection and time-range summaries.",
+              "A clean MVVM architecture with services (KernelSetup, BotService) keeps the MAUI client maintainable while integrating Azure AI Agents.",
+              "Working with Azure AI Agent Service can introduce challenges around authentication and agent retrieval types, which need careful handling in strongly typed C#."
+            ],
+          
+            "links": {
+              "github": "https://github.com/Brainydaps/Barbara",
+              "demo": "",
+              "docs": "https://github.com/Brainydaps/Barbara#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          },
+          {
+            "id": "github_433ventures_fightforms",
+            "name": "FightForms App",
+            "project_type": "llm_app",
+            "summary": "FightForms is a full-stack web application where users submit a demo application form and then receive a real phone call from an AI assistant powered by OpenAI Realtime and Twilio. It includes a Next.js frontend, a NestJS backend with GraphQL and WebSockets, and an admin console for testing conversations without live calls.",
+          
+            "context": {
+              "experience_level": "advanced",
+              "complexity": "hard",
+              "tags": [
+                "voice-assistant",
+                "phone-calls",
+                "twilio",
+                "openai-realtime",
+                "langchain",
+                "langgraph",
+                "graphql",
+                "websocket",
+                "nextjs",
+                "nestjs",
+                "postgres",
+                "docker",
+                "monorepo",
+                "hackathon"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                "Next.js 14",
+                "React",
+                "TypeScript",
+                "Tailwind CSS (and related utility libs)",
+                "Apollo Client"
+              ],
+              "backend": [
+                "NestJS",
+                "TypeScript",
+                "GraphQL (Apollo Server)",
+                "WebSocket server"
+              ],
+              "data": [
+                "PostgreSQL",
+                "TypeORM"
+              ],
+              "infra": [
+                "Docker",
+                "Docker Compose",
+                "ngrok (for public WebSocket/voice callbacks)",
+                "Twilio API",
+                "OpenAI Realtime API"
+              ],
+              "ai": [
+                "OpenAI Realtime (streaming voice assistant)",
+                "LangChain",
+                "LangGraph"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Next.js frontend to submit a demo application and start an AI-powered call",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "NestJS GraphQL API for orchestrating the AI assistant and session state",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "WebSocket server bridging backend, Twilio, and the admin console",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Twilio phone call integration with OpenAI Realtime voice assistant",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Admin app (fork of OpenAI Realtime Console) to test conversations without real calls",
+                "difficulty": "medium",
+                "must_have": false
+              },
+              {
+                "name": "Docker Compose setup for local and production deployments (frontend, backend, admin, Postgres)",
+                "difficulty": "medium",
+                "must_have": false
+              }
+            ],
+          
+            "lessons": [
+              "Using a monorepo with separate frontend, backend, and admin apps simplifies coordinating complex AI+voice workflows.",
+              "Combining GraphQL with WebSockets makes it easier to manage realtime updates between the AI assistant, web UI, and Twilio.",
+              "OpenAI Realtime plus Twilio enables natural, phone-based AI assistants but requires careful handling of connection lifecycle and latency.",
+              "TypeORM migrations and a dedicated Postgres instance help keep the backend schema stable even in rapid hackathon-style iteration.",
+              "Providing an admin console that simulates calls dramatically speeds up development and debugging compared to testing only with real phone calls."
+            ],
+          
+            "links": {
+              "github": "https://github.com/433ventures/fightforms",
+              "demo": "",
+              "docs": "https://github.com/433ventures/fightforms#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          },
+          {
+            "id": "github_multi_agent_health_assistant_lam",
+            "name": "Healthcare LAMAgents – Multi-Agent Health Assistant for Edge Devices",
+            "project_type": "agent",
+            "summary": "Healthcare LAMAgents is an on-device multi-agent healthcare assistant that runs on edge devices. It uses smaller task-specific agents to book appointments, trigger emergency alerts, monitor health vitals from wearables, generate weekly reports, and set medication reminders while preserving privacy and reducing latency.",
+          
+            "context": {
+              "experience_level": "advanced",
+              "complexity": "hard",
+              "tags": [
+                "healthcare",
+                "multi-agent",
+                "lam",
+                "edge-device",
+                "on-device-inference",
+                "offline-first",
+                "python",
+                "django",
+                "twilio",
+                "qwen2.5",
+                "planner-caller-agents",
+                "appointments",
+                "health-monitoring",
+                "medication-reminder"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                "JavaScript SPA (npm/yarn/pnpm-based frontend)"
+              ],
+              "backend": [
+                "Python",
+                "Django"
+              ],
+              "data": [
+                "On-device storage for health vitals and reports",
+                "Prescription uploads (image/file-based)"
+              ],
+              "infra": [
+                "Edge device deployment (local host)",
+                "Twilio SMS API for SoS and notifications"
+              ],
+              "ai": [
+                "Large Action Models (LAMs)",
+                "Qwen Code Instruct 2.5 7B (planner/caller agents, per paper)",
+                "Task-specific agents for planning and execution"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Multi-agent orchestration with planner and caller agents optimized for edge devices",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Doctor appointment scheduling via conversational interface",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Emergency SoS triggering to nearest hospital and family members using Twilio SMS",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Health monitoring by fetching vitals from smart devices and wearables",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Automatic weekly health reports based on collected vitals",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Medication reminder scheduling by uploading a prescription",
+                "difficulty": "medium",
+                "must_have": true
+              }
+            ],
+          
+            "lessons": [
+              "Breaking a large healthcare assistant into smaller task-specific agents (LAMs) makes it feasible to deploy on resource-constrained edge devices.",
+              "On-device multi-agent systems significantly reduce latency and improve privacy compared to purely cloud-based healthcare assistants.",
+              "A modular architecture where each agent focuses on a narrow task (planning, calling, monitoring, reporting) makes the system easier to scale and extend.",
+              "Integrating external services like Twilio for SoS notifications turns the assistant from a passive chatbot into an actionable health companion.",
+              "Edge-first design forces careful model selection and optimization, but leads to more resilient systems that can function even with unreliable network connectivity."
+            ],
+          
+            "links": {
+              "github": "https://github.com/sakharamg/Multi-Agent-Health-Assistant",
+              "demo": "",
+              "docs": "https://github.com/sakharamg/Multi-Agent-Health-Assistant#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          },
+          {
+            "id": "github_hAIre_core",
+            "name": "hAIre – AI-Powered HR Interviewing Platform",
+            "project_type": "agent",
+            "summary": "hAIre is an AI-driven, multi-agent HR platform that automates CV screening, runs structured HR/technical interviews, and generates real-time candidate evaluations. It aims to make hiring smarter, faster, and more objective while preserving candidate privacy.",
+          
+            "context": {
+              "experience_level": "advanced",
+              "complexity": "hard",
+              "tags": [
+                "hr-tech",
+                "recruiting",
+                "cv-screening",
+                "interview-bot",
+                "multi-agent",
+                "llm",
+                "python",
+                "fastapi",
+                "privacy",
+                "gdpr",
+                "berkeley-rdi",
+                "llm-agents-hackathon"
+              ]
+            },
+          
+            "tech_stack": {
+              "frontend": [
+                "React",
+                "Next.js (hAIre-Client, separate repo)"
+              ],
+              "backend": [
+                "Python",
+                "FastAPI",
+                "Uvicorn"
+              ],
+              "data": [
+                "Resume and job description document storage",
+                "Structured candidate/interview data (DB configured via .env)"
+              ],
+              "infra": [
+                "Environment-based configuration (.env)",
+                "HTTP REST API",
+                "LLM provider via API key"
+              ],
+              "ai": [
+                "Large Language Models (LLMs) for CV and interview analysis",
+                "Multi-agent orchestration for screening, interviewing, and reporting"
+              ]
+            },
+          
+            "features": [
+              {
+                "name": "Automated CV screening for job fit assessment",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "AI-powered interview bot for structured HR and technical interviews",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Real-time candidate evaluation reports for HR teams",
+                "difficulty": "medium",
+                "must_have": true
+              },
+              {
+                "name": "Multilingual interview support",
+                "difficulty": "medium",
+                "must_have": false
+              },
+              {
+                "name": "Privacy-first data handling and GDPR-friendly anonymization",
+                "difficulty": "hard",
+                "must_have": true
+              },
+              {
+                "name": "Multi-agent architecture coordinating screening, interviewing, and reporting flows",
+                "difficulty": "hard",
+                "must_have": false
+              }
+            ],
+          
+            "lessons": [
+              "A multi-agent architecture maps naturally onto the hiring pipeline, with separate agents handling CV screening, interviewing, and reporting.",
+              "Automating the first pass of CV review and interviews can significantly reduce time-to-hire and standardize candidate assessment.",
+              "Designing for privacy and GDPR compliance from the start is essential in HR tech, especially when handling resumes and interview content.",
+              "Separating backend (core logic) and frontend (candidate/HR UI) into distinct repos keeps responsibilities clear and makes it easier to iterate on each side.",
+              "Structured, real-time candidate reports help HR teams trust AI suggestions instead of treating the system as a black box."
+            ],
+          
+            "links": {
+              "github": "https://github.com/eyenpi/hAIre-core",
+              "demo": "",
+              "docs": "https://github.com/eyenpi/hAIre-core#readme"
+            },
+          
+            "meta": {
+              "source": "github",
+              "collected_at": "2025-12-04"
+            }
+          }
+          
+          
+          
+          
+          
+          
+          
+          
+    ]
+  }

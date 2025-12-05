@@ -1,0 +1,76 @@
+{
+  "id": "string",
+  // Unique identifier, e.g., "github_fastchat_001"
+
+  "name": "string",
+  // Project name
+
+  "project_type": "rag | agent | llm_app | dev_tool | data_pipeline | infra | other",
+  // Coarse-grained label for the project
+
+  "summary": "string",
+  // 1–3 sentence overview describing what the project does
+
+  "context": {
+    "experience_level": "beginner | intermediate | advanced",
+    // Required skill level to reproduce or understand the project
+
+    "complexity": "easy | medium | hard",
+    // Overall complexity of the project
+
+    "tags": ["string"]
+    // Keywords for retrieval and filtering (e.g. ["azure", "semantic-kernel", "multi-agent"])
+  },
+
+  "tech_stack": {
+    "frontend": ["string"],
+    // Frameworks/libraries used for UI
+
+    "backend": ["string"],
+    // Server-side languages, frameworks, or APIs
+
+    "data": ["string"],
+    // Database, vector DB, or storage layer
+
+    "infra": ["string"],
+    // Deployment, orchestration, or infrastructure components
+
+    "ai": ["string"]
+    // ML/LLM frameworks or external model APIs
+  },
+
+  "features": [
+    {
+      "name": "string",
+      // Feature title
+
+      "difficulty": "easy | medium | hard",
+      // Difficulty rating for this feature
+
+      "must_have": true
+      // Whether the feature is required for MVP
+    }
+  ],
+
+  "lessons": ["string"],
+  // Key insights, pitfalls, shortcuts, or hackathon-friendly takeaways
+
+  "links": {
+    "github": "string",
+    // Source code URL
+
+    "demo": "string",
+    // Demo or product URL
+
+    "docs": "string"
+    // Optional: additional documentation
+  },
+
+  "meta": {
+    "source": "string",
+    // Where this data came from: github, blog, personal, etc.
+
+    "collected_at": "YYYY-MM-DD"
+    // ISO timestamp of data ingestion
+  }
+}
