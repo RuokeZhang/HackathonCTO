@@ -1,5 +1,6 @@
 # Configuration files with sensitive information
 config.py
+# Keep config.example.py as template
 
 # Python
 __pycache__/
