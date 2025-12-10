@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hackathon CTO</title>
+  <style>
+    body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    h1 { margin-bottom: 8px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-top: 16px; }
+    label { font-weight: 600; }
+    textarea, input { width: 100%; margin: 4px 0 12px; padding: 8px; border: 1px solid #e5e7eb; border-radius: 6px; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+    button.secondary { background: #10b981; }
+    button.ghost { background: #f3f4f6; color: #111827; border: 1px solid #e5e7eb; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    pre { background: #0b1021; color: #d1d5db; padding: 12px; border-radius: 8px; overflow-x: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+    .chip { padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; background: #f9fafb; }
+    .chip.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>Hackathon CTO</h1>
+  <p>Enter an idea and constraints. You can generate a plan or scaffold & push to GitHub.</p>
+
+  <div class="card">
+    <label>Idea</label>
+    <textarea id="idea" rows="3" placeholder="例如：做一个多智能体的代码审查助手"></textarea>
+
+    <div class="grid">
+      <div>
+        <label>Duration (hours)</label>
+        <input id="duration" type="number" placeholder="48" />
+      </div>
+      <div>
+        <label>Team size</label>
+        <input id="team" type="number" placeholder="3" />
+      </div>
+    </div>
+
+    <label>Experience</label>
+    <div class="chip-row" id="exp-chips">
+      <div class="chip" data-exp="beginner">Beginner</div>
+      <div class="chip" data-exp="intermediate">Intermediate</div>
+      <div class="chip" data-exp="advanced">Advanced</div>
+    </div>
+
+    <label>Tech stack presets</label>
+    <div class="chip-row" id="tech-chips">
+      <div class="chip" data-tech="python,fastapi">Python + FastAPI</div>
+      <div class="chip" data-tech="python,flask">Python + Flask</div>
+      <div class="chip" data-tech="python,django">Python + Django</div>
+      <div class="chip" data-tech="javascript,nextjs">JavaScript + Next.js</div>
+      <div class="chip" data-tech="javascript,express">JavaScript + Express</div>
+      <div class="chip" data-tech="java,spring">Java + Spring</div>
+      <div class="chip" data-tech="csharp,aspnet">C# + ASP.NET</div>
+      <div class="chip" data-tech="go,fiber">Go + Fiber</div>
+    </div>
+
+    <button id="submit">Run Plan</button>
+    <button id="scaffold" class="secondary" style="margin-left:8px;">Scaffold & Push (main)</button>
+  </div>
+
+  <div class="card">
+    <h3>Result (insights / critique / warnings)</h3>
+    <pre id="output">Waiting...</pre>
+  </div>
+
+  <script>
+    const btnPlan = document.getElementById("submit");
+    const btnScaffold = document.getElementById("scaffold");
+    const output = document.getElementById("output");
+    const techChips = Array.from(document.querySelectorAll("#tech-chips .chip"));
+    const expChips = Array.from(document.querySelectorAll("#exp-chips .chip"));
+
+    let selectedTech = [];
+    let selectedExp = undefined;
+
+    techChips.forEach(chip => {
+      chip.onclick = () => {
+        const val = chip.dataset.tech;
+        if (selectedTech.includes(val)) {
+          selectedTech = selectedTech.filter(v => v !== val);
+          chip.classList.remove("active");
+        } else {
+          selectedTech.push(val);
+          chip.classList.add("active");
+        }
+      };
+    });
+
+    expChips.forEach(chip => {
+      chip.onclick = () => {
+        selectedExp = chip.dataset.exp;
+        expChips.forEach(c => c.classList.toggle("active", c === chip));
+      };
+    });
+
+    function formatSection(title, items) {
+      if (!items || !items.length) return "";
+      return `${title}:\n- ${items.join("\n- ")}\n\n`;
+    }
+
+    function buildConstraints() {
+      return {
+        duration_hours: Number(document.getElementById("duration").value) || undefined,
+        team_size: Number(document.getElementById("team").value) || undefined,
+        experience: selectedExp,
+        tech_stack: selectedTech.length
+          ? Array.from(new Set(selectedTech.flatMap(t => t.split(",").map(s => s.trim()).filter(Boolean))))
+          : undefined,
+      };
+    }
+
+    async function callEndpoint(endpoint, payload) {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(txt || res.statusText);
+      }
+      return res.json();
+    }
+
+    btnPlan.onclick = async () => {
+      const idea = document.getElementById("idea").value.trim();
+      if (!idea) {
+        alert("Idea is required");
+        return;
+      }
+      const constraints = buildConstraints();
+
+      btnPlan.disabled = true;
+      btnScaffold.disabled = true;
+      output.textContent = "Running...";
+      try {
+        const data = await callEndpoint("http://localhost:8000/plan", { idea, constraints });
+        const crit = data?.critique || {};
+        const text =
+          formatSection("Insights", crit.insights) +
+          formatSection("Critique (must_have / optional)", [
+            ...(crit.must_have || []).map(x => `[MUST] ${x}`),
+            ...(crit.optional || []).map(x => `[OPTIONAL] ${x}`)
+          ]) +
+          formatSection("Warnings", crit.warnings);
+
+        output.textContent = text.trim() || "No insights/critique/warnings";
+      } catch (e) {
+        output.textContent = "Error: " + e.message;
+      } finally {
+        btnPlan.disabled = false;
+        btnScaffold.disabled = false;
+      }
+    };
+
+    btnScaffold.onclick = async () => {
+      const idea = document.getElementById("idea").value.trim();
+      if (!idea) {
+        alert("Idea is required");
+        return;
+      }
+      const constraints = buildConstraints();
+
+      btnPlan.disabled = true;
+      btnScaffold.disabled = true;
+      output.textContent = "Scaffolding & pushing to GitHub...";
+      try {
+        const data = await callEndpoint("http://localhost:8000/scaffold", { idea, constraints });
+        const plan = data?.plan || {};
+        const crit = plan?.critique || {};
+        const repo = data?.repo || {};
+        const text =
+          `Repo: ${repo.name || "(unknown)"}\nURL: ${repo.url || "(unknown)"}\n\n` +
+          formatSection("Insights", crit.insights) +
+          formatSection("Critique (must_have / optional)", [
+            ...(crit.must_have || []).map(x => `[MUST] ${x}`),
+            ...(crit.optional || []).map(x => `[OPTIONAL] ${x}`)
+          ]) +
+          formatSection("Warnings", crit.warnings);
+
+        output.textContent = text.trim() || "No insights/critique/warnings";
+      } catch (e) {
+        output.textContent = "Error: " + e.message;
+      } finally {
+        btnPlan.disabled = false;
+        btnScaffold.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
+

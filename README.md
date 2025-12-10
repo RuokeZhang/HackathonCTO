@@ -115,3 +115,5 @@ MIT License - see [LICENSE](LICENSE) file for details.
 - ChromaDB for vector database
 - Anthropic for Claude integration
 - All the hackathon communities for inspiration
+
+
